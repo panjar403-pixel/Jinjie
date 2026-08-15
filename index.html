@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>JINJIE KEY GENERATOR</title>
+  <style>
+    /* ----- 全局样式 & 设计系统 (Dark Mode Premium) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0c0f;
+      --card-bg: rgba(22, 26, 32, 0.9);
+      --card-border: rgba(66, 180, 255, 0.3);
+      --primary-glow: #00c8ff;
+      --text-primary: #f0f7ff;
+      --text-secondary: #a3b8cc;
+      --accent: #00e6a8;
+      --danger: #ff4d6d;
+      --shadow-dark: 0 20px 40px rgba(0, 0, 0, 0.7);
+      --glow-small: 0 0 15px rgba(0, 200, 255, 0.4);
+      --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin: 0;
+      background-image: radial-gradient(circle at 20% 20%, rgba(0, 200, 255, 0.08) 0%, transparent 30%),
+                      radial-gradient(circle at 80% 80%, rgba(0, 230, 168, 0.06) 0%, transparent 35%);
+    }
+
+    .main-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 48px;
+      padding: 36px 24px 32px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: var(--shadow-dark), 0 0 30px rgba(0, 200, 255, 0.2);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      animation: fadeSlideIn 0.5s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-align: center;
+      background: linear-gradient(135deg, #ffffff 0%, #9edcff 60%, #00e6a8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 4px;
+      text-shadow: 0 0 20px rgba(0,200,255,0.5);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      margin-top: -8px;
+      margin-bottom: 8px;
+    }
+
+    /* 按钮通用 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      border-radius: 60px;
+      transition: all 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* 主按钮: 创建 */
+    .generate-btn {
+      background: linear-gradient(145deg, #00a3ff, #00c8ff);
+      color: #0b0f14;
+      font-size: 1.6rem;
+      padding: 18px 28px;
+      width: 100%;
+      box-shadow: 0 8px 28px rgba(0, 180, 255, 0.5), 0 0 0 2px rgba(255,255,255,0.1) inset;
+      letter-spacing: 1.2px;
+      gap: 10px;
+      border-radius: 50px;
+      transition: transform 0.15s, box-shadow 0.3s;
+    }
+    .generate-btn:active {
+      transform: scale(0.97);
+      box-shadow: 0 4px 18px rgba(0, 180, 255, 0.7);
+    }
+
+    /* 最新密钥展示卡片 */
+    .latest-key-card {
+      background: rgba(10, 15, 20, 0.75);
+      border: 1px solid rgba(0, 200, 255, 0.25);
+      border-radius: 32px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0, 200, 255, 0.25), inset 0 0 10px rgba(0,0,0,0.5);
+      animation: pulseGlow 2s infinite alternate;
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 15px rgba(0, 200, 255, 0.2); }
+      100% { box-shadow: 0 0 35px rgba(0, 200, 255, 0.5); }
+    }
+
+    .latest-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    .key-text {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      color: #ffffff;
+      background: rgba(255,255,255,0.03);
+      padding: 12px 16px;
+      border-radius: 28px;
+      display: inline-block;
+      word-break: break-word;
+      text-shadow: 0 0 12px #00c8ff;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #ffffff;
+      padding: 12px 22px;
+      font-size: 1.1rem;
+      gap: 8px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .copy-btn:active {
+      background: rgba(0, 200, 255, 0.2);
+      border-color: #00c8ff;
+      transform: scale(0.96);
+    }
+
+    /* 历史区域 */
+    .history-section {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .history-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 1px;
+    }
+
+    .clear-btn {
+      background: rgba(255, 77, 109, 0.1);
+      border: 1px solid rgba(255, 77, 109, 0.5);
+      color: #ff8ba0;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      border-radius: 40px;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .clear-btn:hover {
+      background: rgba(255, 77, 109, 0.25);
+      color: #fff;
+    }
+
+    .key-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #2a3b4d transparent;
+    }
+    .key-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .key-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .key-list::-webkit-scrollbar-thumb {
+      background: #2a3b4d;
+      border-radius: 10px;
+    }
+
+    .key-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(18, 24, 30, 0.7);
+      border: 1px solid rgba(100, 140, 180, 0.2);
+      border-radius: 28px;
+      padding: 12px 16px;
+      transition: 0.2s;
+      backdrop-filter: blur(5px);
+    }
+    .key-item:hover {
+      border-color: rgba(0, 200, 255, 0.6);
+      background: rgba(28, 36, 44, 0.8);
+    }
+
+    .key-item-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #d5e6ff;
+      word-break: break-word;
+    }
+
+    .copy-small-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #cfdbe8;
+      border-radius: 30px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      margin-left: 10px;
+      transition: 0.2s;
+    }
+    .copy-small-btn:active {
+      background: #00c8ff30;
+      border-color: #00c8ff;
+    }
+
+    .empty-message {
+      color: #677b8c;
+      text-align: center;
+      padding: 30px 10px;
+      font-style: italic;
+    }
+
+    .footer-note {
+      font-size: 0.75rem;
+      color: #4f6373;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 480px) {
+      .main-card {
+        padding: 28px 16px;
+        border-radius: 36px;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .generate-btn {
+        font-size: 1.4rem;
+        padding: 16px 20px;
+      }
+      .key-text {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+      }
+      .copy-btn {
+        padding: 10px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-card">
+    <!-- 头部标题 -->
+    <header>
+      <h1>JINJIE KEY GENERATOR</h1>
+      <p class="subtitle">สร้างคีย์ Proxy ได้อย่างรวดเร็ว</p>
+    </header>
+
+    <!-- 主生成按钮 -->
+    <button id="generateKeyBtn" class="btn generate-btn">
+      <span>＋</span> สร้างคีย์ใหม่
+    </button>
+
+    <!-- 最新密钥显示 + 复制按钮 -->
+    <div class="latest-key-card" id="latestKeyCard">
+      <div class="latest-label">🔑 คีย์ล่าสุด</div>
+      <div class="key-text" id="latestKeyDisplay">JINJIE-KEY------</div>
+      <button id="copyLatestBtn" class="btn copy-btn">📋 คัดลอกคีย์</button>
+    </div>
+
+    <!-- 历史记录区域 -->
+    <section class="history-section">
+      <div class="history-header">
+        <h2 class="history-title">ประวัติคีย์</h2>
+        <button id="clearHistoryBtn" class="btn clear-btn">🗑️ ล้างประวัติ</button>
+      </div>
+      <ul id="historyList" class="key-list">
+        <!-- dynamic items will be inserted -->
+      </ul>
+    </section>
+    <div class="footer-note">ระบบสุ่มแบบปลอดภัย • crypto.getRandomValues • ไม่มีคีย์ซ้ำ</div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- ค่าคงที่ ----------
+      const PREFIX = "JINJIE-KEY";
+      const KEY_LENGTH = 6;
+      const STORAGE_KEY = "jinjie_key_history_v2"; // เปลี่ยนเวอร์ชันเพื่อไม่ให้สับสนกับของเก่า
+
+      // ---------- DOM elements ----------
+      const generateBtn = document.getElementById('generateKeyBtn');
+      const latestKeyDisplay = document.getElementById('latestKeyDisplay');
+      const copyLatestBtn = document.getElementById('copyLatestBtn');
+      const historyList = document.getElementById('historyList');
+      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+      const latestKeyCard = document.getElementById('latestKeyCard');
+
+      // ---------- State & localStorage ----------
+      let keyHistory = []; // เก็บคีย์ทั้งหมด (string แบบเต็ม เช่น "JINJIE-KEY3GFJOG")
+
+      // โหลดประวัติจาก localStorage
+      function loadHistoryFromStorage() {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          if (stored) {
+            const parsed = JSON.parse(stored);
+            if (Array.isArray(parsed)) {
+              const uniqueSet = new Set(parsed.filter(key => typeof key === 'string' && key.startsWith(PREFIX)));
+              return Array.from(uniqueSet);
+            }
+          }
+        } catch (e) {
+          console.warn("Error loading history", e);
+        }
+        return [];
+      }
+
+      // บันทึกประวัติลง localStorage
+      function saveHistoryToStorage() {
+        try {
+          const uniqueSet = new Set(keyHistory);
+          keyHistory = Array.from(uniqueSet);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(keyHistory));
+        } catch (e) {
+          console.error("Failed to save", e);
+        }
+      }
+
+      // ---------- ฟังก์ชันสร้างคีย์แบบปลอดภัย (crypto) ----------
+      function generateSecureKey() {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        const randomArray = new Uint32Array(KEY_LENGTH);
+        crypto.getRandomValues(randomArray);
+        let randomPart = '';
+        for (let i = 0; i < KEY_LENGTH; i++) {
+          const index = randomArray[i] % chars.length;
+          randomPart += chars[index];
+        }
+        return PREFIX + randomPart; // รูปแบบ JINJIE-KEYXXXXXX
+      }
+
+      // ตรวจสอบคีย์ซ้ำ
+      function isKeyDuplicate(key) {
+        const historySet = new Set(keyHistory);
+        return historySet.has(key);
+      }
+
+      // สุ่มคีย์ใหม่ที่ไม่ซ้ำกับประวัติ
+      function createUniqueKey() {
+        let newKey;
+        let attempts = 0;
+        const maxAttempts = 1000;
+        do {
+          newKey = generateSecureKey();
+          attempts++;
+        } while (isKeyDuplicate(newKey) && attempts < maxAttempts);
+        
+        if (attempts >= maxAttempts) {
+          // ถ้าสุ่มวนมากเกินไป เพิ่มตัวอักษรพิเศษ
+          const extra = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+          newKey = PREFIX + extra + newKey.substring(PREFIX.length, PREFIX.length + 5);
+          if (isKeyDuplicate(newKey)) {
+            return createUniqueKey();
+          }
+        }
+        return newKey;
+      }
+
+      // ---------- อัปเดต UI ประวัติ ----------
+      function renderHistory() {
+        historyList.innerHTML = '';
+        
+        if (keyHistory.length === 0) {
+          historyList.innerHTML = '<li class="empty-message">ยังไม่มีคีย์ที่ถูกสร้าง</li>';
+          return;
+        }
+
+        keyHistory.forEach((key) => {
+          const li = document.createElement('li');
+          li.className = 'key-item';
+          
+          const span = document.createElement('span');
+          span.className = 'key-item-text';
+          span.textContent = key;
+          
+          const copyBtn = document.createElement('button');
+          copyBtn.className = 'btn copy-small-btn';
+          copyBtn.textContent = 'คัดลอก';
+          copyBtn.setAttribute('data-key', key);
+          copyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleCopyKey(key, copyBtn);
+          });
+          
+          li.appendChild(span);
+          li.appendChild(copyBtn);
+          historyList.appendChild(li);
+        });
+      }
+
+      // ---------- ฟังก์ชันคัดลอก ----------
+      async function handleCopyKey(keyText, buttonElement) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(keyText);
+          } else {
+            const textarea = document.createElement('textarea');
+            textarea.value = keyText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+          }
+          
+          if (buttonElement) {
+            const originalText = buttonElement.textContent;
+            buttonElement.textContent = 'คัดลอกแล้ว ✓';
+            setTimeout(() => {
+              buttonElement.textContent = originalText;
+            }, 1500);
+          }
+        } catch (err) {
+          console.warn('Copy failed', err);
+          try {
+            const textarea = document.createElement('textarea');
+            textarea.value = keyText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            if (buttonElement) {
+              const originalText = buttonElement.textContent;
+              buttonElement.textContent = 'คัดลอกแล้ว ✓';
+              setTimeout(() => {
+                buttonElement.textContent = originalText;
+              }, 1500);
+            }
+          } catch (e2) {
+            alert('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกด้วยตนเอง');
+          }
+        }
+      }
+
+      // ---------- เพิ่มคีย์ใหม่ ----------
+      function addNewKey() {
+        const newKey = createUniqueKey();
+        
+        if (isKeyDuplicate(newKey)) {
+          return addNewKey();
+        }
+        
+        keyHistory.unshift(newKey);
+        saveHistoryToStorage();
+        latestKeyDisplay.textContent = newKey;
+        
+        latestKeyCard.style.animation = 'none';
+        void latestKeyCard.offsetHeight;
+        latestKeyCard.style.animation = 'pulseGlow 2s infinite alternate';
+        
+        renderHistory();
+        return newKey;
+      }
+
+      // ---------- ล้างประวัติ ----------
+      function clearAllHistory() {
+        const confirmClear = confirm('คุณแน่ใจหรือไม่ว่าต้องการล้างประวัติคีย์ทั้งหมด?');
+        if (confirmClear) {
+          keyHistory = [];
+          saveHistoryToStorage();
+          renderHistory();
+          latestKeyDisplay.textContent = 'JINJIE-KEY------';
+          latestKeyCard.style.animation = 'none';
+          void latestKeyCard.offsetHeight;
+          latestKeyCard.style.animation = 'pulseGlow 2s infinite alternate';
+        }
+      }
+
+      // ---------- Event listeners ----------
+      generateBtn.addEventListener('click', () => {
+        addNewKey();
+      });
+
+      copyLatestBtn.addEventListener('click', () => {
+        const keyText = latestKeyDisplay.textContent;
+        if (keyText.startsWith(PREFIX) && keyText !== 'JINJIE-KEY------') {
+          handleCopyKey(keyText, copyLatestBtn);
+        } else {
+          alert('ยังไม่มีคีย์ล่าสุดให้คัดลอก');
+        }
+      });
+
+      clearHistoryBtn.addEventListener('click', clearAllHistory);
+
+      // ---------- เริ่มต้น ----------
+      function initialize() {
+        keyHistory = loadHistoryFromStorage();
+        if (keyHistory.length > 0) {
+          latestKeyDisplay.textContent = keyHistory[0];
+        } else {
+          latestKeyDisplay.textContent = 'JINJIE-KEY------';
+        }
+        renderHistory();
+      }
+
+      initialize();
+
+      // กันซ้ำอีกชั้น
+      const unique = Array.from(new Set(keyHistory));
+      if (unique.length !== keyHistory.length) {
+        keyHistory = unique;
+        saveHistoryToStorage();
+        renderHistory();
+      }
+    })();
+  </script>
+</body>
+</html>
